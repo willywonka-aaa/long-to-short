@@ -81,7 +81,8 @@ public class Shortener extends AsyncTask<String, Void, JSONObject> {
 
         } catch (IOException e) {
             // Usually only happens when can't connect to server
-            handleReturn(false, "Invalid server? (" + e.getMessage() + ")");
+            e.printStackTrace();
+            handleReturn(false, "Invalid server? " + e.toString());
             return null;
         } catch (JSONException e) {
             handleReturn(false, e.toString());
