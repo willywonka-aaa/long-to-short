@@ -161,6 +161,14 @@ public class Shortener extends AsyncTask<String, Void, JSONObject> {
             } else {
                 // Return true with link
                 handleReturn(true, resultJSON.getString("result"));
+                
+                // Populate result field if MainActivity
+                if (this.view != null) {
+                    android.widget.EditText shortUrl = this.view.getRootView().findViewById(R.id.shorturl);
+                    if (shortUrl != null) {
+                       shortUrl.setText(resultJSON.getString("result"));
+                    }
+                }
             }
         } catch (JSONException e) {
             // Return false with error
@@ -190,7 +198,7 @@ public class Shortener extends AsyncTask<String, Void, JSONObject> {
                 }
             } else {
                 new androidx.appcompat.app.AlertDialog.Builder(view.getContext())
-                        .setTitle("Error")
+                        .setTitle("Warning")
                         .setMessage(result)
                         .setPositiveButton(android.R.string.ok, null)
                         .show();

@@ -57,6 +57,7 @@ public class MainActivity extends AppCompatActivity {
         
         String currentService = settings.getString("Service", "is.gd");
         serviceInput.setText(currentService, false); // false = don't filter
+
         
         TextInputLayout customLayout = findViewById(R.id.customServerUrlLayout);
         if (currentService.equals("Custom")) {
@@ -64,6 +65,29 @@ public class MainActivity extends AppCompatActivity {
         } else {
             customLayout.setVisibility(View.GONE);
         }
+        
+        // Info Icon Logic
+        TextInputLayout aliasLayout = findViewById(R.id.aliasLayout);
+        aliasLayout.setEndIconOnClickListener(v -> {
+            new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("Custom Alias Info")
+                .setMessage("Custom aliases allow you to create your own short link (e.g. is.gd/myname).\n\n- Supported by: is.gd, v.gd\n- Minimum 5 characters\n- Must be unique")
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
+        });
+        
+        // Copy Icon Logic
+        TextInputLayout shortUrlLayout = findViewById(R.id.shorturlLayout);
+        EditText shortUrlInput = findViewById(R.id.shorturl);
+        shortUrlLayout.setEndIconOnClickListener(v -> {
+            String url = shortUrlInput.getText().toString();
+            if (!url.isEmpty()) {
+                ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                ClipData clip = ClipData.newPlainText("liteshort url", url);
+                clipboard.setPrimaryClip(clip);
+                com.google.android.material.snackbar.Snackbar.make(v, "Copied to clipboard", 2000).show();
+            }
+        });
     }
     
     @Override

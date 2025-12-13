@@ -81,6 +81,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/custom_alias"
+            app:endIconMode="custom"
+            app:endIconDrawable="@drawable/ic_info"
+            app:endIconContentDescription="Info"
             app:layout_constraintBottom_toTopOf="@+id/shorturlLayout"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -96,6 +99,17 @@
         <!-- Short URL Output -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/shorturlLayout"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/short_url"
+            app:endIconMode="custom"
+            app:endIconDrawable="@drawable/ic_content_copy"
+            app:endIconContentDescription="@string/clipbox"
+            app:layout_constraintBottom_toTopOf="@+id/shorten"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginBottom="@dimen/margin_large">
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
