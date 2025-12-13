@@ -1,4 +1,4 @@
-package sh.ikl.liteshort;
+package ijann.legallyfree.longtoshort;
 
 import android.content.Intent;
 import android.os.Build;

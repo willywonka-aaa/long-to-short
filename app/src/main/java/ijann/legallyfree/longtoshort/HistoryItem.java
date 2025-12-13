@@ -1,4 +1,4 @@
-package sh.ikl.liteshort;
+package ijann.legallyfree.longtoshort;
 
 public class HistoryItem {
     private long id;

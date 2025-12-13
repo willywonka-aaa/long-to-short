@@ -1,11 +1,12 @@
 <resources>
-    <string name="app_name" translatable="false">liteshort</string>
+
     <string name="shorten">Shorten</string>
     <string name="server_url">Server URL</string>
     <string name="open_string">Open</string>
     <string name="long_url">Long URL</string>
     <string name="short_url">Shortened URL</string>
     <string name="custom_alias">Custom Alias (Optional)</string>
+    <string name="app_name">Long To Short</string>
     <string name="history">History</string>
     <string name="export_csv">Export CSV</string>
     <string name="clear_history">Clear History</string>
