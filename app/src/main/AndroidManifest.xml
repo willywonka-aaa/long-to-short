@@ -21,8 +21,11 @@
         </activity>
         <activity android:name=".TileActivity"/>
         <activity android:name=".SettingsActivity"
-            android:label="Settings"
-            android:parentActivityName=".MainActivity" />
+            android:label="@string/action_settings"
+            android:parentActivityName=".MainActivity"/>
+        <activity android:name=".HistoryActivity"
+            android:label="@string/history"
+            android:parentActivityName=".MainActivity"/>
         
         <service
             android:name=".LiteshortTileService"

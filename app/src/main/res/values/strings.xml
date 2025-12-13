@@ -6,7 +6,17 @@
     <string name="long_url">Long URL</string>
     <string name="short_url">Shortened URL</string>
     <string name="custom_alias">Custom Alias (Optional)</string>
+    <string name="history">History</string>
+    <string name="export_csv">Export CSV</string>
+    <string name="clear_history">Clear History</string>
+    <string name="history_cleared">History cleared</string>
+    <string name="export_success">Exported successfully</string>
+    <string name="export_fail">Export failed</string>
+    <string name="copy_original">Copy Original</string>
+    <string name="copy_short">Copy Short</string>
+    <string name="no_history">No history yet</string>
     <string name="clipbox">Copy to clipboard</string>
     <string name="explain">liteshort will automatically grab clipboard contents and replace it with a shortlink. If you specify a long URL, it will use that instead.</string>
     <string name="tile_label">Shorten clipboard link</string>
+    <string name="action_settings">Settings</string>
 </resources>

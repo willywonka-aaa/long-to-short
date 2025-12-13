@@ -171,6 +171,25 @@ public class Shortener extends AsyncTask<String, Void, JSONObject> {
                     if (shortUrl != null) {
                        shortUrl.setText(resultJSON.getString("result"));
                     }
+                    
+                    // Save to History
+                    // We need original URL and Service. These are in params. doInBackground doesn't pass them to onPostExecute.
+                    // However, we can access them if we store them in the class or just quick-fetch from UI views since we are on UI thread and have 'view'.
+                    try {
+                        android.widget.EditText longUrlInput = this.view.getRootView().findViewById(R.id.longurl);
+                        android.widget.AutoCompleteTextView serviceInput = this.view.getRootView().findViewById(R.id.serviceSpinner);
+                        
+                        String originalUrl = (longUrlInput != null) ? longUrlInput.getText().toString() : "Clipboard";
+                        if (originalUrl.isEmpty()) originalUrl = "Clipboard/Share";
+                        
+                        String service = (serviceInput != null) ? serviceInput.getText().toString() : "Unknown";
+                        
+                        HistoryDbHelper dbHelper = new HistoryDbHelper(this.view.getContext());
+                        dbHelper.addHistoryItem(originalUrl, resultJSON.getString("result"), service);
+                        dbHelper.close();
+                    } catch (Exception e) {
+                        e.printStackTrace(); // Fail silently for history
+                    }
                 }
             }
         } catch (JSONException e) {

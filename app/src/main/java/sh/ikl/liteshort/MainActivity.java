@@ -13,8 +13,8 @@ import android.view.inputmethod.InputMethodManager;
 import android.webkit.URLUtil;
 import android.widget.CheckBox;
 import android.widget.EditText;
-
-import android.view.View;
+import android.widget.TextView;
+import android.widget.Toast;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import com.google.android.material.textfield.TextInputLayout;
@@ -121,9 +121,33 @@ public class MainActivity extends AppCompatActivity {
             Intent intent = new Intent(this, SettingsActivity.class);
             startActivity(intent);
             return true;
+        } else if (id == R.id.action_history) {
+            Intent intent = new Intent(this, HistoryActivity.class);
+            startActivity(intent);
+            return true;
         }
         
         return super.onOptionsItemSelected(item);
+    }
+
+    public void onShortenerResult(boolean success, String result) {
+         if (success) {
+            // Save to history
+            TextView longUrlInput = findViewById(R.id.longurl);
+            String longUrl = longUrlInput.getText().toString();
+            // Fallback if longUrl is used from elsewhere or not captured here perfectly
+            if (longUrl.isEmpty()) longUrl = "Clipboard/Share"; 
+            
+            // Get currently selected service
+            AutoCompleteTextView serviceInput = findViewById(R.id.serviceSpinner);
+            String service = serviceInput.getText().toString();
+            
+            HistoryDbHelper dbHelper = new HistoryDbHelper(this);
+            dbHelper.addHistoryItem(longUrl, result, service);
+            dbHelper.close();
+         }
+         // Shortener calls this via its onPostExecute logic if we refactor, or we can just hook into where Shortener finishes.
+         // Actually Shortener is async task, so we need to pass context or callback.
     }
 
     public void onClick(View v) {
