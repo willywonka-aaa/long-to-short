@@ -18,6 +18,11 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
         </activity>
         <activity android:name=".TileActivity"/>
         <activity android:name=".SettingsActivity"
@@ -30,7 +35,7 @@
         <service
             android:name=".LiteshortTileService"
             android:label="@string/tile_label"
-            android:icon="@drawable/ic_liteshort_tile"
+            android:icon="@drawable/app_icon"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
             android:exported="true">
             <intent-filter>
