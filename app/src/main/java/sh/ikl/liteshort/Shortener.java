@@ -112,6 +112,9 @@ public class Shortener extends AsyncTask<String, Void, JSONObject> {
             in.close();
             
             if (responseCode >= 400) {
+                 if (responseCode == 422 && service.equals("TinyURL")) {
+                     throw new IOException("The custom alias '" + shortCode + "' is not available (or not supported) on TinyURL.");
+                 }
                  throw new IOException("Server Error (" + responseCode + "): " + response.toString());
             }
 
