@@ -23,6 +23,15 @@ public class SettingsActivity extends AppCompatActivity {
 
         setupThemeSpinner();
         setupColorSpinner();
+        
+        View aboutLayout = findViewById(R.id.aboutLayout);
+        aboutLayout.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(SettingsActivity.this, AboutActivity.class);
+                startActivity(intent);
+            }
+        });
     }
     
     @Override

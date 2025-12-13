@@ -84,6 +84,37 @@
         android:layout_height="1dp"
         android:background="?android:attr/listDivider"/>
 
+    <!-- About Item -->
+    <LinearLayout
+        android:id="@+id/aboutLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/padding_medium"
+        android:background="?android:attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true">
+        
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/about_title"
+            android:textSize="@dimen/text_size_medium"
+            android:textColor="?android:attr/textColorPrimary"/>
+            
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/version"
+            android:textSize="@dimen/text_size_small"
+            android:textColor="?android:attr/textColorSecondary"/>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="?android:attr/listDivider"/>
+
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
