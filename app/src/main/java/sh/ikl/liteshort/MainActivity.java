@@ -15,15 +15,15 @@ import android.widget.CheckBox;
 import android.widget.EditText;
 
 import android.view.View;
-import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
-import android.widget.Spinner;
+import android.widget.AutoCompleteTextView;
+import com.google.android.material.textfield.TextInputLayout;
 
 import android.view.Menu;
 import android.view.MenuItem;
 import android.content.Intent;
 
-public class MainActivity extends AppCompatActivity implements AdapterView.OnItemSelectedListener {
+public class MainActivity extends AppCompatActivity {
 
     boolean shouldCopy = true;
     String[] services = {"is.gd", "TinyURL", "v.gd", "Custom"};
@@ -35,20 +35,35 @@ public class MainActivity extends AppCompatActivity implements AdapterView.OnIte
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // Setup Spinner
-        Spinner spinner = findViewById(R.id.serviceSpinner);
-        spinner.setOnItemSelectedListener(this);
-        ArrayAdapter<String> aa = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, services);
-        aa.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spinner.setAdapter(aa);
+        // Setup Service Dropdown
+        AutoCompleteTextView serviceInput = findViewById(R.id.serviceSpinner);
+        ArrayAdapter<String> aa = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, services);
+        serviceInput.setAdapter(aa);
+        
+        serviceInput.setOnItemClickListener((parent, view, position, id) -> {
+            String item = services[position];
+            TextInputLayout customLayout = findViewById(R.id.customServerUrlLayout);
+            if (item.equals("Custom")) {
+                customLayout.setVisibility(View.VISIBLE);
+            } else {
+                customLayout.setVisibility(View.GONE);
+            }
+        });
 
         // Load stored prefs
         EditText serverUrl = findViewById(R.id.customServerUrl);
         SharedPreferences settings = getApplicationContext().getSharedPreferences("liteshort", 0);
         serverUrl.setText(settings.getString("Server", ""));
         
-        int spinnerPosition = aa.getPosition(settings.getString("Service", "is.gd"));
-        spinner.setSelection(spinnerPosition);
+        String currentService = settings.getString("Service", "is.gd");
+        serviceInput.setText(currentService, false); // false = don't filter
+        
+        TextInputLayout customLayout = findViewById(R.id.customServerUrlLayout);
+        if (currentService.equals("Custom")) {
+            customLayout.setVisibility(View.VISIBLE);
+        } else {
+            customLayout.setVisibility(View.GONE);
+        }
     }
     
     @Override
@@ -75,8 +90,8 @@ public class MainActivity extends AppCompatActivity implements AdapterView.OnIte
         hideKeyboard(this);
 
         // Put UI selections into variables
-        Spinner spinner = findViewById(R.id.serviceSpinner);
-        String service = spinner.getSelectedItem().toString();
+        AutoCompleteTextView serviceInput = findViewById(R.id.serviceSpinner);
+        String service = serviceInput.getText().toString();
 
         EditText TextServerUrl = findViewById(R.id.customServerUrl);
         EditText TextLongUrl = findViewById(R.id.longurl);
@@ -132,22 +147,6 @@ public class MainActivity extends AppCompatActivity implements AdapterView.OnIte
         editor.apply();
     }
     
-    @Override
-    public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-        String item = services[position];
-        EditText customUrl = findViewById(R.id.customServerUrl);
-        if (item.equals("Custom")) {
-            customUrl.setVisibility(View.VISIBLE);
-        } else {
-            customUrl.setVisibility(View.GONE);
-        }
-    }
-
-    @Override
-    public void onNothingSelected(AdapterView<?> parent) {
-        // Do nothing
-    }
-
     public void onCheckboxClicked(View view) {
         // Set value to whether box is checked or not
         shouldCopy = ((CheckBox) view).isChecked();

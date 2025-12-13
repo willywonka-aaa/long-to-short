@@ -1,119 +1,140 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:fitsSystemWindows="true"
     tools:context=".MainActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:padding="@dimen/padding_medium">
 
-        <Button
-            android:id="@+id/shorten"
-            android:layout_width="wrap_content"
+        <!-- Service Selection -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/serviceInputLayout"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:onClick="onClick"
+            android:hint="Service"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toTopOf="@+id/customServerUrlLayout"
+            android:layout_marginBottom="@dimen/margin_medium"
+             app:layout_constraintTop_toTopOf="parent"
+             app:layout_constraintVertical_bias="0.3">
+
+            <AutoCompleteTextView
+                android:id="@+id/serviceSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="none"
+                android:text="is.gd" 
+                />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Custom Server Input (Hidden by default) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/customServerUrlLayout"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/server_url"
+            android:visibility="gone"
+            app:layout_constraintBottom_toTopOf="@+id/longurlLayout"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginBottom="@dimen/margin_medium">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/customServerUrl"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textUri" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Long URL Input -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/longurlLayout"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/long_url"
+            app:layout_constraintBottom_toTopOf="@+id/shorturlLayout"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginBottom="@dimen/margin_medium">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/longurl"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textUri" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Short URL Output -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/shorturlLayout"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/short_url"
+            app:layout_constraintBottom_toTopOf="@+id/shorten"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginBottom="@dimen/margin_large">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/shorturl"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textUri"
+                android:focusable="false" 
+                android:clickable="true" 
+                android:longClickable="true" /> 
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Shorten Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/shorten"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
             android:text="@string/shorten"
+            android:onClick="onClick"
+            app:cornerRadius="@dimen/button_corner_radius"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.445" />
+            app:layout_constraintVertical_bias="0.75" />
 
-        <Spinner
-            android:id="@+id/serviceSpinner"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginTop="24dp"
-            app:layout_anchor="@+id/shorten"
-            app:layout_anchorGravity="bottom|center"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/shorten" />
-
-        <EditText
-            android:id="@+id/customServerUrl"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:ems="10"
-            android:hint="@string/server_url"
-            android:importantForAutofill="no"
-            android:inputType="textUri"
-            android:visibility="gone"
-            app:layout_anchor="@+id/shorten"
-            app:layout_anchorGravity="bottom|center"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/serviceSpinner"
-            tools:targetApi="o" />
-
-        <EditText
-            android:id="@+id/longurl"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginBottom="100dp"
-            android:ems="10"
-            android:hint="@string/long_url"
-            android:importantForAutofill="no"
-            android:inputType="textUri"
-            app:layout_anchor="@+id/shorten"
-            app:layout_anchorGravity="bottom|center"
-            app:layout_constraintBottom_toTopOf="@+id/shorten"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            tools:targetApi="o" />
-
-        <EditText
-            android:id="@+id/shorturl"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginBottom="32dp"
-            android:ems="10"
-            android:hint="@string/short_url"
-            android:importantForAutofill="no"
-            android:inputType="textUri"
-            app:layout_anchor="@+id/shorten"
-            app:layout_anchorGravity="bottom|center"
-            app:layout_constraintBottom_toTopOf="@+id/shorten"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            tools:targetApi="o" />
-
+        <!-- Checkbox with better spacing -->
         <CheckBox
             android:id="@+id/clipbox"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
             android:text="@string/clipbox"
             android:checked="true"
             android:onClick="onCheckboxClicked"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.498"
+            android:layout_marginTop="@dimen/margin_small"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/customServerUrl" />
+            app:layout_constraintTop_toBottomOf="@+id/shorten" />
 
+        <!-- Explanation Text -->
         <TextView
             android:id="@+id/textView"
-            android:layout_width="300dp"
-            android:layout_height="57dp"
-            android:layout_marginTop="64dp"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
             android:text="@string/explain"
             android:textAlignment="center"
+            android:textSize="@dimen/text_size_small"
+            android:layout_marginTop="@dimen/margin_medium"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.495"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/customServerUrl" />
+            app:layout_constraintTop_toBottomOf="@+id/clipbox" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-
-
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
