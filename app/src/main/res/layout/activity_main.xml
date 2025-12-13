@@ -55,14 +55,14 @@
                 android:inputType="textUri" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Long URL Input -->
+    <!-- Long URL Input -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/longurlLayout"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/long_url"
-            app:layout_constraintBottom_toTopOf="@+id/shorturlLayout"
+            app:layout_constraintBottom_toTopOf="@+id/aliasLayout"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             android:layout_marginBottom="@dimen/margin_medium">
@@ -72,6 +72,25 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="textUri" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Custom Alias Input -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/aliasLayout"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/custom_alias"
+            app:layout_constraintBottom_toTopOf="@+id/shorturlLayout"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginBottom="@dimen/margin_medium">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/aliasInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textNoSuggestions" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Short URL Output -->

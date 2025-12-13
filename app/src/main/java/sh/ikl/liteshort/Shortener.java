@@ -52,7 +52,7 @@ public class Shortener extends AsyncTask<String, Void, JSONObject> {
                 // Custom (Original Liteshort) implementation
                 String options = "&long=" + URLEncoder.encode(longUrl, "UTF-8");
                 if (!shortCode.isEmpty()) {
-                    options += "&short=" + URLEncoder.encode(shortCode, "UTF-8");
+                    options += "&custom=" + URLEncoder.encode(shortCode, "UTF-8");
                 }
                 
                 URL url = new URL(serverUrl);
@@ -138,20 +138,30 @@ public class Shortener extends AsyncTask<String, Void, JSONObject> {
             
             return resultJSON;
 
-        } catch (IOException e) {
-            handleReturn(false, "Network/API Error: " + e.getMessage());
-            return null;
-        } catch (JSONException e) {
-            handleReturn(false, "Parse Error: " + e.toString());
-            return null;
+        } catch (IOException | JSONException e) {
+            try {
+                JSONObject error = new JSONObject();
+                error.put("error", e.getMessage());
+                return error;
+            } catch (JSONException ignored) {
+                return null;
+            }
         }
     }
 
     protected void onPostExecute(JSONObject resultJSON) {
-        if (resultJSON == null) return; // Handled in doInBackground
+        if (resultJSON == null) {
+            handleReturn(false, "Unknown Error");
+            return;
+        }
+        
         try {
-            // Return true with link
-            handleReturn(true, resultJSON.getString("result"));
+            if (resultJSON.has("error")) {
+                handleReturn(false, resultJSON.getString("error"));
+            } else {
+                // Return true with link
+                handleReturn(true, resultJSON.getString("result"));
+            }
         } catch (JSONException e) {
             // Return false with error
             handleReturn(false, e.toString());
@@ -179,7 +189,11 @@ public class Shortener extends AsyncTask<String, Void, JSONObject> {
                     this.clipman.setPrimaryClip(replaceData);
                 }
             } else {
-                Snackbar.make(this.view, "Failed to generate short URL. " + result, 5000).show();
+                new androidx.appcompat.app.AlertDialog.Builder(view.getContext())
+                        .setTitle("Error")
+                        .setMessage(result)
+                        .setPositiveButton(android.R.string.ok, null)
+                        .show();
             }
             // If QS Tile
         } else if (this.context != null) {
@@ -189,7 +203,7 @@ public class Shortener extends AsyncTask<String, Void, JSONObject> {
                 this.clipman.setPrimaryClip(replaceData);
                 Toast.makeText(this.context, "Successfully shortened link! Now available at: " + result, Toast.LENGTH_LONG).show();
             } else {
-                Toast.makeText(this.context, "Failed to generate short URL. " + result, Toast.LENGTH_LONG).show();
+                Toast.makeText(this.context, "Failed: " + result, Toast.LENGTH_LONG).show();
             }
         }
     }

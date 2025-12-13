@@ -96,6 +96,7 @@ public class MainActivity extends AppCompatActivity {
         EditText TextServerUrl = findViewById(R.id.customServerUrl);
         EditText TextLongUrl = findViewById(R.id.longurl);
         EditText TextShortUrl = findViewById(R.id.shorturl);
+        EditText TextAlias = findViewById(R.id.aliasInput);
 
         // Create preferences to store server URL
         SharedPreferences settings = getApplicationContext().getSharedPreferences("liteshort", 0);
@@ -139,7 +140,8 @@ public class MainActivity extends AppCompatActivity {
              }
         }
         
-        shortener.execute(service, serverUrl, longUrl, TextShortUrl.getText().toString());
+        String customAlias = TextAlias.getText().toString();
+        shortener.execute(service, serverUrl, longUrl, customAlias);
 
         // Put settings into config
         editor.putString("Server", TextServerUrl.getText().toString());
