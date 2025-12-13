@@ -1,0 +1,41 @@
+<resources>
+    <string name="shorten">缩短</string>
+    <string name="server_url">服务器 URL</string>
+    <string name="open_string">打开</string>
+    <string name="long_url">长链接</string>
+    <string name="short_url">短链接</string>
+    <string name="custom_alias">自定义别名 (可选)</string>
+    <string name="app_name">Long To Short</string>
+    <string name="history">历史记录</string>
+    <string name="export_csv">导出 CSV</string>
+    <string name="clear_history">清除历史</string>
+    <string name="history_cleared">历史已清除</string>
+    <string name="export_success">导出成功</string>
+    <string name="export_fail">导出失败</string>
+    <string name="copy_original">复制原链接</string>
+    <string name="copy_short">复制短链接</string>
+    <string name="no_history">暂无历史</string>
+    <string name="clipbox">复制到剪贴板</string>
+    <string name="explain">Long To Short 会自动获取剪贴板内容并将其替换为短链接。如果您指定了长链接，它将使用该链接。</string>
+    <string name="tile_label">缩短剪贴板链接</string>
+    <string name="action_settings">设置</string>
+    <string name="appearance">外观</string>
+    <string name="theme_mode">主题模式</string>
+    <string name="primary_color">主色调</string>
+    <string name="restart_note">注意：需要重启应用以应用更改。</string>
+
+    <string-array name="theme_options">
+        <item>系统默认</item>
+        <item>浅色</item>
+        <item>深色</item>
+        <item>AMOLED</item>
+    </string-array>
+
+    <string-array name="color_options">
+        <item>默认 (青色)</item>
+        <item>蓝色</item>
+        <item>红色</item>
+        <item>绿色</item>
+        <item>石墨色</item>
+    </string-array>
+</resources>

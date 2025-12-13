@@ -33,7 +33,7 @@ public class SettingsActivity extends AppCompatActivity {
 
     private void setupThemeSpinner() {
         Spinner themeSpinner = findViewById(R.id.themeSpinner);
-        String[] themes = {"System Default", "Light", "Dark", "AMOLED"};
+        String[] themes = getResources().getStringArray(R.array.theme_options);
         String[] values = {ThemeHelper.THEME_SYSTEM, ThemeHelper.THEME_LIGHT, ThemeHelper.THEME_DARK, ThemeHelper.THEME_AMOLED};
         
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, themes);
@@ -70,7 +70,7 @@ public class SettingsActivity extends AppCompatActivity {
 
     private void setupColorSpinner() {
         Spinner colorSpinner = findViewById(R.id.colorSpinner);
-        String[] colors = {"Default (Teal)", "Blue", "Red", "Green", "Graphite"};
+        String[] colors = getResources().getStringArray(R.array.color_options);
         String[] values = {ThemeHelper.COLOR_DEFAULT, ThemeHelper.COLOR_BLUE, ThemeHelper.COLOR_RED, ThemeHelper.COLOR_GREEN, ThemeHelper.COLOR_GRAPHITE};
         
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, colors);

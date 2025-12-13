@@ -1,0 +1,41 @@
+<resources>
+    <string name="shorten">छोटा करें</string>
+    <string name="server_url">सर्वर URL</string>
+    <string name="open_string">खोलें</string>
+    <string name="long_url">लंबा URL</string>
+    <string name="short_url">छोटा URL</string>
+    <string name="custom_alias">कस्टम उपनाम (वैकल्पिक)</string>
+    <string name="app_name">Long To Short</string>
+    <string name="history">इतिहास</string>
+    <string name="export_csv">CSV निर्यात करें</string>
+    <string name="clear_history">इतिहास साफ़ करें</string>
+    <string name="history_cleared">इतिहास साफ़ किया गया</string>
+    <string name="export_success">सफलतापूर्वक निर्यात किया गया</string>
+    <string name="export_fail">निर्यात विफल</string>
+    <string name="copy_original">मूल कॉपी करें</string>
+    <string name="copy_short">छोटा कॉपी करें</string>
+    <string name="no_history">अभी तक कोई इतिहास नहीं</string>
+    <string name="clipbox">क्लिपबोर्ड पर कॉपी करें</string>
+    <string name="explain">Long To Short स्वचालित रूप से क्लिपबोर्ड सामग्री ले लेगा और इसे एक छोटे लिंक से बदल देगा। यदि आप एक लंबा URL निर्दिष्ट करते हैं, तो यह इसके बजाय उसका उपयोग करेगा।</string>
+    <string name="tile_label">क्लिपबोर्ड लिंक छोटा करें</string>
+    <string name="action_settings">सेटिंग्स</string>
+    <string name="appearance">उपस्थिति</string>
+    <string name="theme_mode">थीम मोड</string>
+    <string name="primary_color">प्राथमिक रंग</string>
+    <string name="restart_note">नोट: परिवर्तनों को लागू करने के लिए एप्लिकेशन को पुनरारंभ करना आवश्यक है।</string>
+
+    <string-array name="theme_options">
+        <item>सिस्टम डिफ़ॉल्ट</item>
+        <item>हल्का</item>
+        <item>गहरा</item>
+        <item>AMOLED</item>
+    </string-array>
+
+    <string-array name="color_options">
+        <item>डिफ़ॉल्ट (टील)</item>
+        <item>नीला</item>
+        <item>लाल</item>
+        <item>हरा</item>
+        <item>ग्रेफाइट</item>
+    </string-array>
+</resources>

@@ -1,0 +1,41 @@
+<resources>
+    <string name="shorten">Raccourcir</string>
+    <string name="server_url">URL du Serveur</string>
+    <string name="open_string">Ouvrir</string>
+    <string name="long_url">URL Longue</string>
+    <string name="short_url">URL Raccourcie</string>
+    <string name="custom_alias">Alias Personnalisé (Optionnel)</string>
+    <string name="app_name">Long To Short</string>
+    <string name="history">Historique</string>
+    <string name="export_csv">Exporter CSV</string>
+    <string name="clear_history">Effacer l\'historique</string>
+    <string name="history_cleared">Historique effacé</string>
+    <string name="export_success">Exporté avec succès</string>
+    <string name="export_fail">Échec de l\'exportation</string>
+    <string name="copy_original">Copier l\'original</string>
+    <string name="copy_short">Copier le court</string>
+    <string name="no_history">Pas encore d\'historique</string>
+    <string name="clipbox">Copier dans le presse-papiers</string>
+    <string name="explain">Long To Short récupérera automatiquement le contenu du presse-papiers et le remplacera par un lien court. Si vous spécifiez une URL longue, elle sera utilisée à la place.</string>
+    <string name="tile_label">Raccourcir lien du presse-papiers</string>
+    <string name="action_settings">Paramètres</string>
+    <string name="appearance">Apparence</string>
+    <string name="theme_mode">Mode Thème</string>
+    <string name="primary_color">Couleur Primaire</string>
+    <string name="restart_note">Remarque : Redémarrage requis pour appliquer les modifications.</string>
+
+    <string-array name="theme_options">
+        <item>Défaut du Système</item>
+        <item>Clair</item>
+        <item>Sombre</item>
+        <item>AMOLED</item>
+    </string-array>
+
+    <string-array name="color_options">
+        <item>Défaut (Sarcelle)</item>
+        <item>Bleu</item>
+        <item>Rouge</item>
+        <item>Vert</item>
+        <item>Graphite</item>
+    </string-array>
+</resources>

@@ -1,0 +1,41 @@
+<resources>
+    <string name="shorten">Acortar</string>
+    <string name="server_url">URL del Servidor</string>
+    <string name="open_string">Abrir</string>
+    <string name="long_url">URL Larga</string>
+    <string name="short_url">URL Acortada</string>
+    <string name="custom_alias">Alias Personalizado (Opcional)</string>
+    <string name="app_name">Long To Short</string>
+    <string name="history">Historial</string>
+    <string name="export_csv">Exportar CSV</string>
+    <string name="clear_history">Borrar Historial</string>
+    <string name="history_cleared">Historial borrado</string>
+    <string name="export_success">Exportado con éxito</string>
+    <string name="export_fail">Fallo al exportar</string>
+    <string name="copy_original">Copiar Original</string>
+    <string name="copy_short">Copiar Corto</string>
+    <string name="no_history">Sin historial aún</string>
+    <string name="clipbox">Copiar al portapapeles</string>
+    <string name="explain">Long To Short tomará automáticamente el contenido del portapapeles y lo reemplazará con un enlace corto. Si especifica una URL larga, usará esa en su lugar.</string>
+    <string name="tile_label">Acortar enlace del portapapeles</string>
+    <string name="action_settings">Ajustes</string>
+    <string name="appearance">Apariencia</string>
+    <string name="theme_mode">Modo del Tema</string>
+    <string name="primary_color">Color Primario</string>
+    <string name="restart_note">Nota: Se requiere reiniciar la aplicación para aplicar los cambios.</string>
+
+    <string-array name="theme_options">
+        <item>Predeterminado del Sistema</item>
+        <item>Claro</item>
+        <item>Oscuro</item>
+        <item>AMOLED</item>
+    </string-array>
+
+    <string-array name="color_options">
+        <item>Predeterminado (Verde Azulado)</item>
+        <item>Azul</item>
+        <item>Rojo</item>
+        <item>Verde</item>
+        <item>Grafito</item>
+    </string-array>
+</resources>

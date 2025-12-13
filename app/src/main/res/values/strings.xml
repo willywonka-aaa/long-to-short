@@ -20,4 +20,23 @@
     <string name="explain">liteshort will automatically grab clipboard contents and replace it with a shortlink. If you specify a long URL, it will use that instead.</string>
     <string name="tile_label">Shorten clipboard link</string>
     <string name="action_settings">Settings</string>
+    <string name="appearance">Appearance</string>
+    <string name="theme_mode">Theme Mode</string>
+    <string name="primary_color">Primary Color</string>
+    <string name="restart_note">Note: Application restart required to apply changes.</string>
+
+    <string-array name="theme_options">
+        <item>System Default</item>
+        <item>Light</item>
+        <item>Dark</item>
+        <item>AMOLED</item>
+    </string-array>
+
+    <string-array name="color_options">
+        <item>Default (Teal)</item>
+        <item>Blue</item>
+        <item>Red</item>
+        <item>Green</item>
+        <item>Graphite</item>
+    </string-array>
 </resources>
