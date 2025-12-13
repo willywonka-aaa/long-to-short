@@ -14,9 +14,15 @@ import android.webkit.URLUtil;
 import android.widget.CheckBox;
 import android.widget.EditText;
 
-public class MainActivity extends AppCompatActivity {
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Spinner;
+
+public class MainActivity extends AppCompatActivity implements AdapterView.OnItemSelectedListener {
 
     boolean shouldCopy = true;
+    String[] services = {"is.gd", "TinyURL", "v.gd", "Custom"};
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,10 +30,20 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // Load stored server from prefs and put it into the text box
-        EditText serverUrl = findViewById(R.id.serverUrl);
+        // Setup Spinner
+        Spinner spinner = findViewById(R.id.serviceSpinner);
+        spinner.setOnItemSelectedListener(this);
+        ArrayAdapter<String> aa = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, services);
+        aa.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinner.setAdapter(aa);
+
+        // Load stored prefs
+        EditText serverUrl = findViewById(R.id.customServerUrl);
         SharedPreferences settings = getApplicationContext().getSharedPreferences("liteshort", 0);
-        serverUrl.setText(settings.getString("Server", "https://ls.ikl.sh"));
+        serverUrl.setText(settings.getString("Server", ""));
+        
+        int spinnerPosition = aa.getPosition(settings.getString("Service", "is.gd"));
+        spinner.setSelection(spinnerPosition);
     }
 
     public void onClick(View v) {
@@ -35,7 +51,10 @@ public class MainActivity extends AppCompatActivity {
         hideKeyboard(this);
 
         // Put UI selections into variables
-        EditText TextServerUrl = findViewById(R.id.serverUrl);
+        Spinner spinner = findViewById(R.id.serviceSpinner);
+        String service = spinner.getSelectedItem().toString();
+
+        EditText TextServerUrl = findViewById(R.id.customServerUrl);
         EditText TextLongUrl = findViewById(R.id.longurl);
         EditText TextShortUrl = findViewById(R.id.shorturl);
 
@@ -64,24 +83,45 @@ public class MainActivity extends AppCompatActivity {
             longUrl = dataUri;
         } else {
             Snackbar.make(v, "Copied item is not a URL and no long URL supplied.", 3000).show();
+            return;
         }
 
         // Create instance of shortened and set it to copy or not based on checkbox
         Shortener shortener = new Shortener(v, clipboard);
         shortener.setShouldCopy(shouldCopy);
 
-        // If there is a Long URL, then shorten link based upon if there is a short URL
-        if (!longUrl.isEmpty()) {
-            if (!TextShortUrl.getText().toString().isEmpty()) {
-                shortener.execute(TextServerUrl.getText().toString(), longUrl, TextShortUrl.getText().toString());
-            } else {
-                shortener.execute(TextServerUrl.getText().toString(), longUrl);
-            }
+        // Execute shortener
+        String serverUrl = "";
+        if (service.equals("Custom")) {
+             serverUrl = TextServerUrl.getText().toString();
+             if (serverUrl.isEmpty()) {
+                 Snackbar.make(v, "Please enter a Custom Server URL", 3000).show();
+                 return;
+             }
         }
+        
+        shortener.execute(service, serverUrl, longUrl, TextShortUrl.getText().toString());
 
-        // Put server into config
+        // Put settings into config
         editor.putString("Server", TextServerUrl.getText().toString());
+        editor.putString("Service", service);
         editor.apply();
+    }
+    
+    @Override
+    public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+        String item = services[position];
+        EditText customUrl = findViewById(R.id.customServerUrl);
+        if (item.equals("Custom")) {
+            customUrl.setVisibility(View.VISIBLE);
+        } else {
+            customUrl.setVisibility(View.GONE);
+        }
+    }
+
+    @Override
+    public void onNothingSelected(AdapterView<?> parent) {
+        // Do nothing
     }
 
     public void onCheckboxClicked(View view) {

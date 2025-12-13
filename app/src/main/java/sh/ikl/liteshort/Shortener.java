@@ -18,6 +18,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
 public class Shortener extends AsyncTask<String, Void, JSONObject> {
@@ -40,65 +41,120 @@ public class Shortener extends AsyncTask<String, Void, JSONObject> {
     }
 
     protected JSONObject doInBackground(String... strings) {
+        String service = strings[0];
+        String serverUrl = strings[1];
+        String longUrl = strings[2];
+        String shortCode = (strings.length > 3) ? strings[3] : "";
+
         try {
+            HttpURLConnection conn;
+            if (service.equals("Custom")) {
+                // Custom (Original Liteshort) implementation
+                String options = "&long=" + URLEncoder.encode(longUrl, "UTF-8");
+                if (!shortCode.isEmpty()) {
+                    options += "&short=" + URLEncoder.encode(shortCode, "UTF-8");
+                }
+                
+                URL url = new URL(serverUrl);
+                conn = (HttpURLConnection) url.openConnection();
+                conn.setDoOutput(true);
+                conn.setInstanceFollowRedirects(true);
+                conn.setRequestMethod("POST");
+                conn.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
+                conn.setRequestProperty("Accept", "application/json");
 
-            // Use options string so can easily add short if exists
-            String options = "&long=" + strings[1];
-
-            // Check if short URL provided and add to options
-            if (strings.length >= 3) {
-                options = options + "&short=" + strings[2];
+                byte[] postData = options.getBytes(StandardCharsets.UTF_8);
+                try (DataOutputStream wr = new DataOutputStream(conn.getOutputStream())) {
+                    wr.write(postData);
+                }
+            } else if (service.equals("is.gd") || service.equals("v.gd")) {
+                // is.gd / v.gd implementation
+                String baseUrl = service.equals("is.gd") ? "https://is.gd/create.php" : "https://v.gd/create.php";
+                String urlString = baseUrl + "?format=json&url=" + URLEncoder.encode(longUrl, "UTF-8");
+                if (!shortCode.isEmpty()) {
+                    urlString += "&shorturl=" + URLEncoder.encode(shortCode, "UTF-8");
+                }
+                
+                URL url = new URL(urlString);
+                conn = (HttpURLConnection) url.openConnection();
+                conn.setInstanceFollowRedirects(true);
+                conn.setRequestMethod("GET");
+            } else if (service.equals("TinyURL")) {
+                 // TinyURL implementation
+                String urlString = "https://tinyurl.com/api-create.php?url=" + URLEncoder.encode(longUrl, "UTF-8");
+                if (!shortCode.isEmpty()) {
+                     urlString += "&alias=" + URLEncoder.encode(shortCode, "UTF-8");
+                }
+                
+                URL url = new URL(urlString);
+                conn = (HttpURLConnection) url.openConnection();
+                conn.setInstanceFollowRedirects(true);
+                conn.setRequestMethod("GET");
+            } else {
+                handleReturn(false, "Unknown service");
+                return null;
             }
 
-            // HttpURLConnection handles POSTs really weird, so encode it into byte array
-            byte[] postData = options.getBytes(StandardCharsets.UTF_8);
-
-            // Create new connection from the first string passed (liteshort server)
-            URL url = new URL(strings[0]);
-            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-
-            conn.setDoOutput(true);
-            conn.setInstanceFollowRedirects(true);
-            conn.setRequestMethod("POST");
-            conn.setRequestProperty("Accept", "application/json");
-
-            // Write post data
-            try (DataOutputStream wr = new DataOutputStream(conn.getOutputStream())) {
-                wr.write(postData);
+            int responseCode = conn.getResponseCode();
+            BufferedReader in;
+            if (responseCode >= 400) {
+                 in = new BufferedReader(new InputStreamReader(conn.getErrorStream()));
+            } else {
+                 in = new BufferedReader(new InputStreamReader(conn.getInputStream()));
             }
 
-            BufferedReader in = new BufferedReader(new InputStreamReader(conn.getInputStream()));
             String inputLine;
-            JSONObject resultJSON = new JSONObject();
+            StringBuilder response = new StringBuilder();
 
-            // Read output of request and turn it into a JSON object
             while ((inputLine = in.readLine()) != null) {
-                resultJSON = new JSONObject(inputLine);
+                response.append(inputLine);
+            }
+            in.close();
+            
+            if (responseCode >= 400) {
+                 throw new IOException("Server Error (" + responseCode + "): " + response.toString());
             }
 
-            in.close();
+            JSONObject resultJSON = new JSONObject();
+            if (service.equals("Custom") || service.equals("is.gd") || service.equals("v.gd")) {
+                resultJSON = new JSONObject(response.toString());
+                if (service.equals("is.gd") || service.equals("v.gd")) {
+                    if (resultJSON.has("shorturl")) {
+                        // Standardize success key
+                        resultJSON.put("result", resultJSON.getString("shorturl")); 
+                    } else if (resultJSON.has("errorcode")) {
+                        throw new IOException(resultJSON.getString("errormessage"));
+                    }
+                }
+            } else if (service.equals("TinyURL")) {
+                // TinyURL returns raw text
+                String respStr = response.toString();
+                if (respStr.startsWith("http")) {
+                    resultJSON.put("result", respStr);
+                } else {
+                    throw new IOException(respStr);
+                }
+            }
+            
             return resultJSON;
 
         } catch (IOException e) {
-            // Usually only happens when can't connect to server
-            e.printStackTrace();
-            handleReturn(false, "Invalid server? " + e.toString());
+            handleReturn(false, "Network/API Error: " + e.getMessage());
             return null;
         } catch (JSONException e) {
-            handleReturn(false, e.toString());
+            handleReturn(false, "Parse Error: " + e.toString());
             return null;
         }
     }
 
     protected void onPostExecute(JSONObject resultJSON) {
+        if (resultJSON == null) return; // Handled in doInBackground
         try {
             // Return true with link
             handleReturn(true, resultJSON.getString("result"));
         } catch (JSONException e) {
             // Return false with error
             handleReturn(false, e.toString());
-        } catch (NullPointerException e) {
-            // Don't show error here, because it's probably already been dealt with
         }
     }
 
@@ -123,7 +179,7 @@ public class Shortener extends AsyncTask<String, Void, JSONObject> {
                     this.clipman.setPrimaryClip(replaceData);
                 }
             } else {
-                Snackbar.make(this.view, "Failed to generate short URL. Error: " + result, 5000).show();
+                Snackbar.make(this.view, "Failed to generate short URL. " + result, 5000).show();
             }
             // If QS Tile
         } else if (this.context != null) {
@@ -133,7 +189,7 @@ public class Shortener extends AsyncTask<String, Void, JSONObject> {
                 this.clipman.setPrimaryClip(replaceData);
                 Toast.makeText(this.context, "Successfully shortened link! Now available at: " + result, Toast.LENGTH_LONG).show();
             } else {
-                Toast.makeText(this.context, "Failed to generate short URL. Error: " + result, Toast.LENGTH_LONG).show();
+                Toast.makeText(this.context, "Failed to generate short URL. " + result, Toast.LENGTH_LONG).show();
             }
         }
     }

@@ -23,21 +23,33 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.445" />
 
-        <EditText
-            android:id="@+id/serverUrl"
+        <Spinner
+            android:id="@+id/serviceSpinner"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:layout_marginTop="24dp"
-            android:ems="10"
-            android:hint="@string/server_url"
-            android:importantForAutofill="no"
-            android:inputType="textUri"
             app:layout_anchor="@+id/shorten"
             app:layout_anchorGravity="bottom|center"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/shorten"
+            app:layout_constraintTop_toBottomOf="@+id/shorten" />
+
+        <EditText
+            android:id="@+id/customServerUrl"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:ems="10"
+            android:hint="@string/server_url"
+            android:importantForAutofill="no"
+            android:inputType="textUri"
+            android:visibility="gone"
+            app:layout_anchor="@+id/shorten"
+            app:layout_anchorGravity="bottom|center"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/serviceSpinner"
             tools:targetApi="o" />
 
         <EditText
@@ -85,7 +97,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.498"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/serverUrl" />
+            app:layout_constraintTop_toBottomOf="@+id/customServerUrl" />
 
         <TextView
             android:id="@+id/textView"
@@ -97,7 +109,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.495"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/serverUrl" />
+            app:layout_constraintTop_toBottomOf="@+id/customServerUrl" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

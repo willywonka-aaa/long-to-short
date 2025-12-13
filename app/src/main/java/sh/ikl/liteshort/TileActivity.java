@@ -39,12 +39,13 @@ public class TileActivity extends MainActivity {
 
         // Get server URL from preferences
         SharedPreferences settings = getApplicationContext().getSharedPreferences("liteshort", 0);
-        String serverUrl = settings.getString("Server", "https://ls.ikl.sh");
+        String service = settings.getString("Service", "is.gd");
+        String serverUrl = settings.getString("Server", "");
 
         // Check to see if long URL exists and is an actual URL
         if (!longUrl.isEmpty()) {
             if (URLUtil.isNetworkUrl(longUrl)) {
-                new Shortener(this, clipboard).execute(serverUrl, longUrl);
+                new Shortener(this, clipboard).execute(service, serverUrl, longUrl);
             } else {
                 Toast.makeText(this, "Copied item is not a URL.", Toast.LENGTH_LONG).show();
             }
