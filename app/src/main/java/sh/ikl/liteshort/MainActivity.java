@@ -66,9 +66,9 @@ public class MainActivity extends AppCompatActivity {
             customLayout.setVisibility(View.GONE);
         }
         
-        // Info Icon Logic
+        // Info Icon Logic (Start Icon)
         TextInputLayout aliasLayout = findViewById(R.id.aliasLayout);
-        aliasLayout.setEndIconOnClickListener(v -> {
+        aliasLayout.setStartIconOnClickListener(v -> {
             new androidx.appcompat.app.AlertDialog.Builder(this)
                 .setTitle("Custom Alias Info")
                 .setMessage("Custom aliases allow you to create your own short link (e.g. is.gd/myname).\n\n- Supported by: is.gd, v.gd\n- Minimum 5 characters\n- Must be unique")
@@ -87,6 +87,23 @@ public class MainActivity extends AppCompatActivity {
                 clipboard.setPrimaryClip(clip);
                 com.google.android.material.snackbar.Snackbar.make(v, "Copied to clipboard", 2000).show();
             }
+        });
+
+        // Auto-clear Short URL when Long URL is cleared
+        EditText longUrlInput = findViewById(R.id.longurl);
+        longUrlInput.addTextChangedListener(new android.text.TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (s.toString().isEmpty()) {
+                    shortUrlInput.setText("");
+                }
+            }
+
+            @Override
+            public void afterTextChanged(android.text.Editable s) {}
         });
     }
     
