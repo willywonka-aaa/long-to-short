@@ -19,6 +19,10 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Spinner;
 
+import android.view.Menu;
+import android.view.MenuItem;
+import android.content.Intent;
+
 public class MainActivity extends AppCompatActivity implements AdapterView.OnItemSelectedListener {
 
     boolean shouldCopy = true;
@@ -26,6 +30,7 @@ public class MainActivity extends AppCompatActivity implements AdapterView.OnIte
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeHelper.applyTheme(this);
         // Load main activity
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
@@ -44,6 +49,25 @@ public class MainActivity extends AppCompatActivity implements AdapterView.OnIte
         
         int spinnerPosition = aa.getPosition(settings.getString("Service", "is.gd"));
         spinner.setSelection(spinnerPosition);
+    }
+    
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.main_menu, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+        
+        if (id == R.id.action_settings) {
+            Intent intent = new Intent(this, SettingsActivity.class);
+            startActivity(intent);
+            return true;
+        }
+        
+        return super.onOptionsItemSelected(item);
     }
 
     public void onClick(View v) {

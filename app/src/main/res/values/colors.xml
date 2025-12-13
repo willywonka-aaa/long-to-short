@@ -1,6 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Base Colors -->
     <color name="colorPrimary">#295d70</color>
     <color name="colorPrimaryDark">#204856</color>
     <color name="colorAccent">#204856</color>
+    
+    <!-- Theme Backgrounds -->
+    <color name="background_light">#FFFFFF</color>
+    <color name="background_dark">#212121</color>
+    <color name="background_amoled">#000000</color>
+
+    <!-- Text Colors -->
+    <color name="text_light">#000000</color>
+    <color name="text_dark">#FFFFFF</color>
+
+    <!-- Primary Color Variants -->
+    <color name="primary_blue">#2196F3</color>
+    <color name="primary_dark_blue">#1976D2</color>
+    
+    <color name="primary_red">#F44336</color>
+    <color name="primary_dark_red">#D32F2F</color>
+    
+    <color name="primary_green">#4CAF50</color>
+    <color name="primary_dark_green">#388E3C</color>
+    
+    <color name="primary_graphite">#607D8B</color>
+    <color name="primary_dark_graphite">#455A64</color>
+    
+    <color name="primary_default">#295d70</color>
+    <color name="primary_dark_default">#204856</color>
+
 </resources>

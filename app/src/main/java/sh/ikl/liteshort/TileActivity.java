@@ -12,6 +12,7 @@ public class TileActivity extends MainActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeHelper.applyTheme(this);
         // Load blank activity
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_tile);

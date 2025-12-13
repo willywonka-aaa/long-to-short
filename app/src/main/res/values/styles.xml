@@ -3,9 +3,76 @@
     <!-- Base application theme. -->
     <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
         <!-- Customize your theme here. -->
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">@color/colorAccent</item>
+        <item name="colorPrimary">@color/primary_default</item>
+        <item name="colorPrimaryDark">@color/primary_dark_default</item>
+        <item name="colorAccent">@color/primary_dark_default</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">?attr/colorPrimaryDark</item>
+    </style>
+    
+    <!-- Light Theme Variants -->
+    <style name="AppTheme.Light" parent="Theme.AppCompat.Light.DarkActionBar">
+        <item name="android:windowBackground">@color/background_light</item>
+        <item name="android:textColor">@color/text_light</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">?attr/colorPrimaryDark</item>
+    </style>
+    
+    <!-- Dark Theme Variants -->
+    <style name="AppTheme.Dark" parent="Theme.AppCompat">
+        <item name="android:windowBackground">@color/background_dark</item>
+        <item name="android:textColor">@color/text_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="colorPrimary">@color/primary_default</item>
+        <item name="colorPrimaryDark">@color/primary_dark_default</item>
+        <item name="colorAccent">@color/primary_dark_default</item>
+        <item name="android:statusBarColor">?attr/colorPrimaryDark</item>
+    </style>
+    
+     <style name="AppTheme.Amoled" parent="Theme.AppCompat">
+        <item name="android:windowBackground">@color/background_amoled</item>
+        <item name="android:textColor">@color/text_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="colorPrimary">@color/primary_default</item>
+        <item name="colorPrimaryDark">@color/primary_dark_default</item>
+        <item name="colorAccent">@color/primary_dark_default</item>
+        <item name="android:statusBarColor">?attr/colorPrimaryDark</item>
+    </style>
+
+    <!-- Color Overlays (These will be applied on top or as base themes) -->
+    <!-- Actually, simplest way for generic switching is to define full themes for each combo or apply colors dynamically.
+         Given legacy support, defining a Base style for color is easier. -->
+         
+    <!-- Standard Color Styles -->
+    <!-- Standard Color Styles -->
+    <style name="Overlay_Default">
+        <item name="colorPrimary">@color/primary_default</item>
+        <item name="colorPrimaryDark">@color/primary_dark_default</item>
+        <item name="colorAccent">@color/primary_dark_default</item>
+    </style>
+    
+    <style name="Overlay_Blue">
+        <item name="colorPrimary">@color/primary_blue</item>
+        <item name="colorPrimaryDark">@color/primary_dark_blue</item>
+        <item name="colorAccent">@color/primary_dark_blue</item>
+    </style>
+    
+    <style name="Overlay_Red">
+        <item name="colorPrimary">@color/primary_red</item>
+        <item name="colorPrimaryDark">@color/primary_dark_red</item>
+        <item name="colorAccent">@color/primary_dark_red</item>
+    </style>
+    
+    <style name="Overlay_Green">
+        <item name="colorPrimary">@color/primary_green</item>
+        <item name="colorPrimaryDark">@color/primary_dark_green</item>
+        <item name="colorAccent">@color/primary_dark_green</item>
+    </style>
+    
+    <style name="Overlay_Graphite">
+        <item name="colorPrimary">@color/primary_graphite</item>
+        <item name="colorPrimaryDark">@color/primary_dark_graphite</item>
+        <item name="colorAccent">@color/primary_dark_graphite</item>
     </style>
 
 </resources>
