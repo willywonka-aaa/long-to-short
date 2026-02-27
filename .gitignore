@@ -13,3 +13,6 @@
 .externalNativeBuild
 .idea
 app/release
+*.jks
+*.txt
+local.properties
