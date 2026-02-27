@@ -1,4 +1,8 @@
-# Add project specific ProGuard rules here.
+# Keep SecurityUtil and related classes from obfuscation
+-keep class ijann.legallyfree.longtoshort.SecurityUtil { *; }
+-keep class com.scottyab.rootbeer.** { *; }
+-keep class com.google.android.play.integrity.** { *; }
+-keep class okhttp3.** { *; }
 # You can control the set of applied configuration files using the
 # proguardFiles setting in build.gradle.
 #

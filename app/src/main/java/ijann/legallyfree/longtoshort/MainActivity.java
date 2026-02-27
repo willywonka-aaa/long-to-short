@@ -21,6 +21,7 @@ import com.google.android.material.textfield.TextInputLayout;
 
 import android.view.Menu;
 import android.view.MenuItem;
+import ijann.legallyfree.longtoshort.SecurityUtil;
 import android.content.Intent;
 
 public class MainActivity extends AppCompatActivity {
@@ -31,6 +32,8 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ThemeHelper.applyTheme(this);
+        // Perform security checks (root detection, signature verification, SafetyNet attestation)
+        SecurityUtil.checkSecurity(this);
         // Load main activity
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
