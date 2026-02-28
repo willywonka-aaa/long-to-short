@@ -10,8 +10,8 @@ android {
         applicationId = "ijann.legallyfree.longtoshort"
         minSdk 23
         targetSdk 35
-        versionCode 6
-        versionName "1.2.0"
+        versionCode 10
+        versionName "1.2.4"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
     // Load keystore properties from local.properties (which is gitignored)
@@ -32,10 +32,15 @@ android {
 
     buildTypes {
         release {
+            // Enables code-related app optimization.
             minifyEnabled true
+            // Enables resource shrinking.
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig signingConfigs.release
+            ndk {
+                debugSymbolLevel 'FULL'
+            }
         }
     }
     compileOptions {

@@ -16,3 +16,4 @@ app/release
 *.jks
 *.txt
 local.properties
+*.zip
